@@ -22,6 +22,8 @@ export default function Footer() {
                 <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">Código fuente</a>
               </>
             )}
+            {" · "}
+            <a href="/lite/">Versión de texto</a>
           </p>
         </div>
       </div>
