@@ -10,16 +10,16 @@ const HOST = "garuda-hyprland";
 const FETCH = [
   ["OS", "Garuda Linux x86_64"],
   ["Host", "ASUS Vivobook 14 M1407KA_M1407KA (1.0)"],
-  ["Kernel", "7.3.0-2-garuda"],
+  ["Kernel", "7.3.8-1-garuda"],
   ["Uptime", "48 mins"],
   ["Packages", "1511 (pacman)[stable]"],
   ["Shell", "fish 4.9.3"],
   ["Resolution", "1920x1200"],
   ["Window Manager", "Hyprland 0.56.2 (Wayland)"],
-  ["Terminal", "kitty 0.49.2"],
+  ["Terminal", "kitty 0.51.1"],
   ["CPU", "AMD Ryzen AI 7 350 (8+8) @ 5.090GHz"],
   ["GPU", "AMD Radeon 860M Graphics"],
-  ["Memory", "2150MiB / 15090MiB"],
+  ["Memory", "2150MiB / 31193MiB"],
 ];
 
 // `hardware` and `peripherals` in team.js are objects of label -> value (plain text is ignored here).

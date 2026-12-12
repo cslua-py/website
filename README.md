@@ -4,14 +4,14 @@ Sitio web del **Club de Software Libre de la Universidad Americana (CSLUA)**, un
 
 - **Sitio:** <https://cslua-website.vercel.app>
 - **Código fuente:** <https://github.com/CSLUA-py/website>
-- **Contacto:** clubdesoftwarelibre@gmail.com
+- **Contacto:** <clubdesoftwarelibre@gmail.com>
 
 Es software libre, bajo la licencia [AGPL-3.0-or-later](LICENSE).
 
 ## Qué incluye
 
 | Ruta | Contenido |
-|---|---|
+| --- | --- |
 | `/` | Presentación del club |
 | `/about` | Quiénes somos, misión y objetivos |
 | `/team` | Coordinadores y colaboradores |
@@ -36,7 +36,7 @@ npm run dev
 ```
 
 | Comando | Para qué sirve |
-|---|---|
+| --- | --- |
 | `npm run dev` | Servidor de desarrollo con recarga al guardar |
 | `npm run build` | Genera la versión de producción en `dist/` |
 | `npm run preview` | Sirve `dist/` localmente para probarla |
