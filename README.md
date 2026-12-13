@@ -38,44 +38,48 @@ npm run dev
 | Comando | Para qué sirve |
 | --- | --- |
 | `npm run dev` | Servidor de desarrollo con recarga al guardar |
-| `npm run build` | Genera la versión de producción en `dist/` |
-| `npm run preview` | Sirve `dist/` localmente para probarla |
-| `npm run lint` | Revisa el código con ESLint |
+| `npm run build` | Genera la versión de producción en `client/dist/` |
+| `npm run preview` | Sirve `client/dist/` localmente para probarla |
+| `npm run lint` | Revisa el código (sitio y servidor) con ESLint |
 | `npm run check:members` | Valida los datos de todos los integrantes (corre también en el CI y antes del build) |
-| `npm run new-member -- <slug>` | Crea tu carpeta en `src/members/` (con `--custom`, también una página propia) |
+| `npm run new-member -- <slug>` | Crea tu carpeta en `client/src/members/` (con `--custom`, también una página propia) |
+| `npm test` | Prueba que los integrantes sean válidos para el modelo de la base de datos (servidor) |
+| `npm run dev:server` | Levanta la API en local (necesita `MONGODB_URI`, ver `server/.env.example`) |
 
 ## Estructura
 
 ```
 .
-├── .github/                 CI (lint, validación y build en cada pull request) y plantilla de PR
-├── design/                  Fuente editable de la imagen para compartir (og-image.svg)
+├── .github/                 CI (lint, validación, pruebas y build en cada pull request) y plantilla de PR
+├── client/                  El sitio (React + Vite)
+│   ├── design/              Fuente editable de la imagen para compartir (og-image.svg)
+│   ├── public/
+│   │   ├── docs/            PDF del reglamento
+│   │   └── …                Favicon, apple-touch-icon y og-image
+│   ├── scripts/             Utilidades de Node: validar y crear integrantes
+│   ├── src/
+│   │   ├── assets/          Logo del club
+│   │   ├── components/      Menú, pie, tarjetas del equipo, etc.
+│   │   ├── data/            Carga y esquema de los integrantes
+│   │   ├── members/<slug>/  Todo lo de cada integrante: datos, foto y perfil propio
+│   │   ├── pages/           Una página por ruta
+│   │   ├── config.js        Correo, enlaces externos y menú
+│   │   └── styles.css       Estilos generales y tema claro/oscuro
+│   ├── .env                 Variable pública VITE_SITE_URL (sin secretos)
+│   └── vercel.json          Reglas para que las rutas funcionen al recargar
+├── server/                  La API (Express + Mongoose); todavía no está desplegada
 ├── docs/                    Documentación técnica (arquitectura y camino hacia MERN)
-├── public/
-│   ├── docs/                PDF del reglamento
-│   └── …                    Favicon, apple-touch-icon y og-image
-├── scripts/                 Utilidades de Node: validar y crear integrantes
-├── src/
-│   ├── assets/              Logo del club
-│   ├── components/          Menú, pie, tarjetas del equipo, etc.
-│   ├── data/                Carga y esquema de los integrantes
-│   ├── members/<slug>/      Todo lo de cada integrante: datos, foto y perfil propio
-│   ├── pages/               Una página por ruta
-│   ├── config.js            Correo, enlaces externos y menú
-│   └── styles.css           Estilos generales y tema claro/oscuro
-├── CONTRIBUTING.md          Guía para integrantes (agregar tu tarjeta, editar tu perfil)
-├── vercel.json              Reglas para que las rutas funcionen al recargar
-└── .env                     Variable pública VITE_SITE_URL (sin secretos)
+└── CONTRIBUTING.md          Guía para integrantes (agregar tu tarjeta, editar tu perfil)
 ```
 
 ## Cómo editar el contenido
 
 ### Aparecer en /team y editar tu perfil
 
-Cada integrante tiene su carpeta en [`src/members/`](src/members/) y el sitio la detecta sola. Para sumarte:
+Cada integrante tiene su carpeta en [`client/src/members/`](client/src/members/) y el sitio la detecta sola. Para sumarte:
 
 ```sh
-npm run new-member -- tu-nombre     # crea src/members/tu-nombre/
+npm run new-member -- tu-nombre     # crea client/src/members/tu-nombre/
 ```
 
 Editás `member.js` con tus datos, sumás una foto si querés (`photo.jpg`) y abrís un pull request. Podés también reemplazar tu perfil por una **página totalmente propia** (la de Fede es un escritorio Hyprland): `npm run new-member -- tu-nombre --custom`.
@@ -84,13 +88,13 @@ La guía completa, paso a paso y pensada para quien nunca usó Git, está en [**
 
 ### Enlaces y datos generales
 
-[`src/config.js`](src/config.js) concentra el correo del club, el formulario de afiliación, el grupo de WhatsApp, el enlace al código fuente, los datos de autoría y el menú.
+[`client/src/config.js`](client/src/config.js) concentra el correo del club, el formulario de afiliación, el grupo de WhatsApp, el enlace al código fuente, los datos de autoría y el menú.
 
 ## Despliegue
 
-El sitio se publica en **Vercel**: cada cambio que se integra a `main` (mediante un pull request) despliega automáticamente.
+El sitio (`client/`) se publica en **Vercel**, con *Root Directory* `client`: cada cambio que se integra a `main` (mediante un pull request) despliega automáticamente.
 
-- `vercel.json` redirige todas las rutas a `index.html` para que `/team` o `/join` funcionen al recargar.
+- `client/vercel.json` redirige todas las rutas a `index.html` para que `/team` o `/join` funcionen al recargar.
 - La variable `VITE_SITE_URL` (en Vercel: Settings, Environment Variables) debe tener la dirección pública del sitio, **sin barra final**. Se usa para la imagen de vista previa al compartir enlaces. Si cambia el dominio, actualizala y volvé a desplegar: se aplica al compilar.
 
 ## Convenciones

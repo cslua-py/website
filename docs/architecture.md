@@ -2,12 +2,16 @@
 
 Cómo está armado el sitio hoy y cómo se prevé que crezca hacia un stack MERN (MongoDB, Express, React, Node). Para colaborar con tu perfil no necesitás leer esto: alcanza con la [guía para integrantes](../CONTRIBUTING.md).
 
-## Hoy: una SPA estática
+## Hoy: una SPA estática y un servidor que todavía no se usa
 
-React 19 + Vite + React Router, sin backend. `vite build` genera archivos estáticos y Vercel los publica; `vercel.json` redirige todas las rutas a `index.html`.
+El repositorio es un monorepo con *npm workspaces*: `client/` (el sitio) y `server/` (la API). Los comandos de la raíz (`npm run dev`, `build`, `lint`…) reenvían al workspace correspondiente.
+
+**Sitio (`client/`).** React 19 + Vite + React Router. `vite build` genera archivos estáticos y Vercel los publica (con *Root Directory* `client`); `client/vercel.json` redirige todas las rutas a `index.html`.
+
+**Servidor (`server/`).** Express + Mongoose: `GET /api/health` y el modelo `Member`. Todavía no lo consume el sitio ni está desplegado (ver *Hacia MERN*).
 
 ```
-src/
+client/src/
 ├── main.jsx, App.jsx         Arranque y rutas
 ├── pages/                    Una página por ruta (Home, About, Team, Member, Join…)
 │   └── profiles/             Cómo se elige el perfil de /team/<slug>
@@ -18,25 +22,30 @@ src/
 ├── members/<slug>/           Todo lo de cada integrante, en su carpeta
 ├── config.js                 Correo, enlaces externos, menú
 └── styles.css                Estilos y tema claro/oscuro del sitio
-scripts/                      Utilidades de Node (validar y crear integrantes)
+client/scripts/              Utilidades de Node (validar y crear integrantes)
+
+server/
+├── src/app.js, index.js      La app de Express y el arranque (lee MONGODB_URI y PORT del entorno)
+├── src/models/Member.js      El modelo de Mongoose; reutiliza las reglas de memberSchema.js
+└── test/                     Pruebas con node:test (los integrantes reales deben ser válidos)
 ```
 
 ### Los integrantes
 
-Cada integrante es una carpeta en `src/members/<slug>/`. Nada se registra a mano:
+Cada integrante es una carpeta en `client/src/members/<slug>/`. Nada se registra a mano:
 
-- **Datos:** `src/data/team.js` descubre `src/members/*/member.js` con `import.meta.glob`, valida en desarrollo, completa los campos opcionales (`normalizeMember`) y ordena (grupo, `order`, nombre).
+- **Datos:** `client/src/data/team.js` descubre `client/src/members/*/member.js` con `import.meta.glob`, valida en desarrollo, completa los campos opcionales (`normalizeMember`) y ordena (grupo, `order`, nombre).
 - **Foto:** `photo.<ext>` en la carpeta; `team.js` le asigna su URL a `member.photo`.
-- **Perfil propio:** `src/pages/profiles/index.js` descubre `src/members/*/Profile.jsx` y lo carga de forma diferida (`lazy`). `Member.jsx` usa ese componente si existe y, si no, `DefaultProfile.jsx`.
+- **Perfil propio:** `client/src/pages/profiles/index.js` descubre `client/src/members/*/Profile.jsx` y lo carga de forma diferida (`lazy`). `Member.jsx` usa ese componente si existe y, si no, `DefaultProfile.jsx`.
 - **Carpetas con `_`** (la plantilla) se ignoran.
 
 La razón de este diseño es que **agregar o editar un integrante nunca toca archivos compartidos**, lo que evita conflictos de merge entre pull requests de distintas personas.
 
 ### Validación
 
-`npm run check:members` (`scripts/check-members.js`) revisa todas las carpetas con las reglas de `memberSchema.js`, además de cosas del sistema de archivos que el esquema no ve (mayúsculas en nombres, peso y formato de la foto, archivos sueltos). Corre en el CI y antes de cada `build` (`prebuild`), así que un integrante con datos inválidos no llega a publicarse.
+`npm run check:members` (`client/scripts/check-members.js`) revisa todas las carpetas con las reglas de `memberSchema.js`, además de cosas del sistema de archivos que el esquema no ve (mayúsculas en nombres, peso y formato de la foto, archivos sueltos). Corre en el CI y antes de cada `build` (`prebuild`), así que un integrante con datos inválidos no llega a publicarse.
 
-`npm run new-member -- <slug> [--custom]` (`scripts/new-member.js`) crea una carpeta nueva a partir de `src/members/_template/`.
+`npm run new-member -- <slug> [--custom]` (`client/scripts/new-member.js`) crea una carpeta nueva a partir de `client/src/members/_template/`.
 
 ### Tema claro/oscuro
 
@@ -48,20 +57,24 @@ La separación que importa para crecer ya está hecha:
 
 | Hoy | Mañana |
 |---|---|
-| `src/data/team.js` es **el único módulo** que sabe de dónde salen los integrantes; las páginas solo usan `TEAM`, `GROUPS` y `getMember` | Cambiar su implementación por llamadas a la API, sin tocar las páginas (que pasarán a manejar un estado de carga) |
+| `client/src/data/team.js` es **el único módulo** que sabe de dónde salen los integrantes; las páginas solo usan `TEAM`, `GROUPS` y `getMember` | Cambiar su implementación por llamadas a la API, sin tocar las páginas (que pasarán a manejar un estado de carga) |
 | `memberSchema.js` define y valida un integrante, y es JavaScript puro | Base del modelo de Mongoose y de la validación del backend |
 | Un integrante es un objeto plano (`slug`, `name`, `group`, …) | Es la forma natural de un documento de MongoDB |
 
 Camino sugerido, en este orden:
 
-1. **Backend.** Agregar `server/` con Express y Mongoose, con un modelo `Member` equivalente a `memberSchema.js`. Cuando exista, conviene pasar a *npm workspaces* con `client/` (la app actual) y `server/`; es un `git mv` que conserva el historial y se hace en el mismo PR que introduce el backend, no antes.
-2. **Migración de contenido.** Un script de *seed* que lea `src/members/*/member.js` (se puede importar desde Node, igual que hace `check-members.js`) y cargue la colección. Así los datos actuales pasan a la base sin reescribirse.
+1. **Backend** (hecho). `server/` con Express y Mongoose, y un modelo `Member` que reutiliza las reglas de `memberSchema.js`. El repositorio pasó a *npm workspaces* (`client/` y `server/`) en el mismo PR.
+2. **Migración de contenido.** Un script de *seed* que lea `client/src/members/*/member.js` (se puede importar desde Node, igual que hace `check-members.js`) y cargue la colección. Así los datos actuales pasan a la base sin reescribirse.
 3. **API.** `GET /api/team` y `GET /api/team/:slug`. El frontend reemplaza la carga de `team.js` por esas llamadas (por ejemplo con los *loaders* de React Router).
 4. **Cuentas.** Registro e inicio de sesión, con un usuario asociado a un integrante. Cada persona edita sus datos desde un formulario (con foto subida a un almacenamiento de archivos) y el flujo de pull request deja de ser necesario para eso.
-5. **Perfiles propios.** Son **código** (componentes de React), no datos, así que seguirán entrando por pull request en `src/members/<slug>/Profile.jsx`, enlazados por `slug` con el documento de la base. Una vez que haya cuentas, se podría revisar si limitarlos o moverlos a otro esquema.
+5. **Perfiles propios.** Son **código** (componentes de React), no datos, así que seguirán entrando por pull request en `client/src/members/<slug>/Profile.jsx`, enlazados por `slug` con el documento de la base. Una vez que haya cuentas, se podría revisar si limitarlos o moverlos a otro esquema.
 
-Decisiones que quedan para ese momento:
+Decisiones tomadas:
 
-- **Dónde corre el backend.** Vercel puede ejecutar funciones en `api/`, pero un Express tradicional necesita otro hosting. Cualquiera sea la opción, la regla de `vercel.json` debe dejar fuera `/api/*` de la redirección a `index.html`.
+- **Dónde corre el backend.** Como un servidor Node normal (Express), no como funciones de Vercel: Express y Mongoose están pensados para un proceso siempre activo con su pool de conexiones. El frontend sigue en Vercel. Al desplegar, `client/vercel.json` debe dejar fuera `/api/*` de la redirección a `index.html`. Mientras todo sea gratuito, el servidor puede ir en el plan gratis de cualquier hosting Node.
+- **Cambiar de proveedor debe ser cambiar una variable.** El servidor toma todo de variables de entorno (`MONGODB_URI`, `PORT`) y no usa funciones propias de ningún proveedor (nada de Atlas Search, Vercel KV o Blob).
+- **Dónde van los secretos.** El repositorio es público y `client/.env` está versionado porque solo tiene `VITE_SITE_URL`, que es pública. Las claves de la base o de sesiones nunca van ahí: se guardan en `server/.env.local` (ignorado por git; el modelo está en `server/.env.example`) y en las variables de entorno del hosting.
+
+Decisión que queda para su momento:
+
 - **Dónde viven las fotos** cuando dejen de ser archivos del repositorio.
-- **Dónde van los secretos.** El repositorio es público y hoy `.env` está versionado porque solo tiene `VITE_SITE_URL`, que es pública. Las claves de la base o de sesiones nunca irán ahí: se guardan en `.env.local` (agregarlo a `.gitignore`) y en las variables de entorno del hosting.
