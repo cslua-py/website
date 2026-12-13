@@ -1,0 +1,17 @@
+{
+  "name": "cslua-server",
+  "private": true,
+  "version": "0.1.0",
+  "license": "AGPL-3.0-or-later",
+  "author": "Fede Barrios",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env.local src/index.js",
+    "start": "node --env-file-if-exists=.env.local src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.4"
+  }
+}

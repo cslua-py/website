@@ -18,10 +18,10 @@ Esta guía te lleva paso a paso. Si es tu primer pull request, es un buen lugar 
 
 ## Qué vas a modificar
 
-Cada integrante tiene una carpeta con su nombre dentro de [`src/members/`](src/members/). Ahí va **todo lo tuyo**, y el sitio la detecta sola: no hay ninguna lista que editar ni nada que registrar.
+Cada integrante tiene una carpeta con su nombre dentro de [`client/src/members/`](client/src/members/). Ahí va **todo lo tuyo**, y el sitio la detecta sola: no hay ninguna lista que editar ni nada que registrar.
 
 ```
-src/members/
+client/src/members/
 ├── _template/        La plantilla que se copia al crear tu carpeta (no la toques)
 ├── fede/
 │   ├── member.js     Tus datos: nombre, distro, enlaces… (obligatorio)
@@ -33,7 +33,7 @@ src/members/
     └── photo.jpg
 ```
 
-El nombre de la carpeta es tu *slug* y define tu dirección: `src/members/ana-gomez/` aparece en `/team/ana-gomez`.
+El nombre de la carpeta es tu *slug* y define tu dirección: `client/src/members/ana-gomez/` aparece en `/team/ana-gomez`.
 
 ## Antes de empezar
 
@@ -70,7 +70,7 @@ npm install
    ```sh
    npm run new-member -- ana-gomez
    ```
-3. **Editá `src/members/ana-gomez/member.js`** con tus datos. Solo `name` y `group` son obligatorios; lo que no quieras mostrar, dejalo en `null` o borralo. En `group` dejá `"collaborators"`: el grupo de coordinadores lo asigna la comisión directiva.
+3. **Editá `client/src/members/ana-gomez/member.js`** con tus datos. Solo `name` y `group` son obligatorios; lo que no quieras mostrar, dejalo en `null` o borralo. En `group` dejá `"collaborators"`: el grupo de coordinadores lo asigna la comisión directiva.
 4. **Agregá tu foto** si querés (ver [Tu foto](#tu-foto)).
 5. **Mirá cómo queda**:
    ```sh
@@ -127,9 +127,9 @@ Es el mismo procedimiento, pero sin el paso 2: creá una rama, editá los archiv
 
 ## Una página propia para tu perfil
 
-Si querés ir más allá del perfil estándar, podés reemplazarlo por una página totalmente tuya. La de Fede, por ejemplo, es un escritorio Hyprland con terminal funcional (mirá [`src/members/fede/`](src/members/fede/)). La tuya puede ser lo que quieras: un portafolio, un escritorio imaginario, una página retro.
+Si querés ir más allá del perfil estándar, podés reemplazarlo por una página totalmente tuya. La de Fede, por ejemplo, es un escritorio Hyprland con terminal funcional (mirá [`client/src/members/fede/`](client/src/members/fede/)). La tuya puede ser lo que quieras: un portafolio, un escritorio imaginario, una página retro.
 
-Para empezar, creá tu carpeta con la opción `--custom` (o, si ya la tenés, copiá `Profile.jsx` y `profile.css` desde `src/members/_template/` y reemplazá `__SLUG__` por tu slug en los dos):
+Para empezar, creá tu carpeta con la opción `--custom` (o, si ya la tenés, copiá `Profile.jsx` y `profile.css` desde `client/src/members/_template/` y reemplazá `__SLUG__` por tu slug en los dos):
 
 ```sh
 npm run new-member -- ana-gomez --custom
@@ -161,7 +161,7 @@ La rama `main` está protegida (regla `protect-main` de GitHub): **no se puede h
 
 1. **Guardá tus cambios** en un commit. El mensaje va **en inglés y en imperativo** (por ejemplo, `Add Ana Gomez to the team`):
    ```sh
-   git add src/members/ana-gomez
+   git add client/src/members/ana-gomez
    git commit -m "Add Ana Gomez to the team"
    ```
 2. **Subí tu rama:**
@@ -169,7 +169,7 @@ La rama `main` está protegida (regla `protect-main` de GitHub): **no se puede h
    git push -u origin add-ana-gomez
    ```
 3. **Abrí el pull request** hacia `main` en GitHub (el enlace aparece en la terminal, o en la página del repositorio). Completá la lista de control. Como se integra con *squash*, el título del PR pasa a ser el mensaje del commit en `main`: escribilo en inglés y en imperativo.
-4. **Esperá el check CI** (GitHub Actions): corre `npm run lint`, `npm run check:members` y `npm run build`, lo mismo que corriste vos. Si falla, entrá a los detalles, corregí y volvé a subir.
+4. **Esperá el check CI** (GitHub Actions): corre `npm run lint`, `npm run check:members`, `npm test` y `npm run build`, lo mismo que corriste vos (más las pruebas del servidor). Si falla, entrá a los detalles, corregí y volvé a subir.
 5. **Pedí una revisión.** Hace falta **1 aprobación** y que todas las conversaciones del código estén resueltas.
 6. Cuando se aprueba e integra, **Vercel despliega el sitio automáticamente**: en un par de minutos ya estás en `/team`.
 
@@ -194,9 +194,9 @@ Solo los administradores de la organización pueden saltarse estas reglas, y aun
 - *«`name` todavía tiene el texto de ejemplo»*: falta poner tu nombre.
 - *«debe ser null o una URL completa que empiece con https://»*: los enlaces llevan la dirección entera, con `https://`.
 
-**Mi tarjeta no aparece en `/team`.** Fijate que la carpeta esté dentro de `src/members/`, que contenga un archivo `member.js` y que `npm run dev` no muestre errores en la terminal. Abrí la consola del navegador (F12): en desarrollo ahí aparecen los avisos sobre tus datos.
+**Mi tarjeta no aparece en `/team`.** Fijate que la carpeta esté dentro de `client/src/members/`, que contenga un archivo `member.js` y que `npm run dev` no muestre errores en la terminal. Abrí la consola del navegador (F12): en desarrollo ahí aparecen los avisos sobre tus datos.
 
-**Mi foto no se ve.** Tiene que llamarse exactamente `photo.jpg` (o `.png`, `.webp`, `.svg`) y estar dentro de tu carpeta, no en `public/`.
+**Mi foto no se ve.** Tiene que llamarse exactamente `photo.jpg` (o `.png`, `.webp`, `.svg`) y estar dentro de tu carpeta, no en `client/public/`.
 
 **`npm install` o `npm run dev` fallan.** Revisá que tengas Node.js 22.22 o superior: `node --version`.
 

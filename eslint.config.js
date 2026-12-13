@@ -4,7 +4,7 @@ import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 
 export default [
-  { ignores: ["dist", "node_modules"] },
+  { ignores: ["**/dist", "**/node_modules"] },
   js.configs.recommended,
   react.configs.flat.recommended,
   react.configs.flat["jsx-runtime"],
@@ -24,7 +24,7 @@ export default [
   },
   {
     // Config files and scripts run in Node, not in the browser.
-    files: ["eslint.config.js", "vite.config.js", "scripts/**/*.js"],
+    files: ["eslint.config.js", "client/vite.config.js", "client/scripts/**/*.js", "server/**/*.js"],
     languageOptions: { globals: globals.node },
   },
 ];
