@@ -19,10 +19,11 @@ Es software libre, bajo la licencia [AGPL-3.0-or-later](LICENSE).
 | `/join` | Cómo afiliarse (requisitos, categorías, formulario y grupo de WhatsApp) |
 | `/bylaws` | Reglamento interno (Resolución CSU N° 032/2026) |
 | `/contact` | Contacto |
+| `/lite` | Versión de solo texto de todas las páginas y perfiles, para navegadores de terminal (lynx, elinks), curl y quienes navegan sin JavaScript |
 
 ## Stack
 
-React 19, Vite 8, React Router 8 y ESLint 9. Es un sitio estático: por ahora no tiene backend, pero el proyecto está pensado para sumar después Express y MongoDB (ver [`docs/architecture.md`](docs/architecture.md)).
+React 19, Vite 8, React Router 8 y ESLint 9 en `client/` (un sitio estático), y Express con Mongoose en `server/` (la API, todavía sin desplegar). El camino completo hacia MERN está en [`docs/architecture.md`](docs/architecture.md).
 
 ## Puesta en marcha
 
