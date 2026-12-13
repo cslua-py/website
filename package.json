@@ -20,7 +20,8 @@
     "preview": "npm run preview -w client",
     "lint": "eslint .",
     "check:members": "npm run check:members -w client",
-    "new-member": "npm run new-member -w client --",
+    "seed": "npm run seed -w server --",
+    "new-member":"npm run new-member -w client --",
     "test": "npm test -w server"
   },
   "devDependencies": {

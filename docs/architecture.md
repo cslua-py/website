@@ -27,6 +27,8 @@ client/scripts/              Utilidades de Node (validar y crear integrantes)
 server/
 ├── src/app.js, index.js      La app de Express y el arranque (lee MONGODB_URI y PORT del entorno)
 ├── src/models/Member.js      El modelo de Mongoose; reutiliza las reglas de memberSchema.js
+├── src/members-source.js     Lista y carga las carpetas de integrantes (lo usan el seed y las pruebas)
+├── scripts/seed.js           Copia los integrantes del repositorio a la base (npm run seed)
 └── test/                     Pruebas con node:test (los integrantes reales deben ser válidos)
 ```
 
@@ -64,7 +66,7 @@ La separación que importa para crecer ya está hecha:
 Camino sugerido, en este orden:
 
 1. **Backend** (hecho). `server/` con Express y Mongoose, y un modelo `Member` que reutiliza las reglas de `memberSchema.js`. El repositorio pasó a *npm workspaces* (`client/` y `server/`) en el mismo PR.
-2. **Migración de contenido.** Un script de *seed* que lea `client/src/members/*/member.js` (se puede importar desde Node, igual que hace `check-members.js`) y cargue la colección. Así los datos actuales pasan a la base sin reescribirse.
+2. **Migración de contenido** (hecho). `npm run seed` lee `client/src/members/*/member.js`, valida todos con el modelo `Member` y los guarda en la colección, así los datos actuales pasan a la base sin reescribirse. Se puede correr las veces que haga falta: pisa cada integrante por su `slug` y nunca borra. Con `npm run seed -- --dry-run` solo informa qué haría. Las fotos todavía no se copian. **Hasta que haya cuentas (paso 4), el repositorio es la fuente de verdad** y la base es una copia; desde ese paso el seed no debe volver a correrse sobre la base, porque pisaría lo que cada persona edite.
 3. **API.** `GET /api/team` y `GET /api/team/:slug`. El frontend reemplaza la carga de `team.js` por esas llamadas (por ejemplo con los *loaders* de React Router).
 4. **Cuentas.** Registro e inicio de sesión, con un usuario asociado a un integrante. Cada persona edita sus datos desde un formulario (con foto subida a un almacenamiento de archivos) y el flujo de pull request deja de ser necesario para eso.
 5. **Perfiles propios.** Son **código** (componentes de React), no datos, así que seguirán entrando por pull request en `client/src/members/<slug>/Profile.jsx`, enlazados por `slug` con el documento de la base. Una vez que haya cuentas, se podría revisar si limitarlos o moverlos a otro esquema.

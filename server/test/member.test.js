@@ -1,15 +1,10 @@
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
 import { test } from "node:test";
-import { pathToFileURL } from "node:url";
+import { loadMembers } from "../src/members-source.js";
 import { Member } from "../src/models/Member.js";
 
-const MEMBERS_DIR = new URL("../../client/src/members/", import.meta.url);
-const slugs = readdirSync(MEMBERS_DIR, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
-  .map((entry) => entry.name);
+const members = await loadMembers();
 
-const load = async (slug) => (await import(pathToFileURL(new URL(`${slug}/member.js`, MEMBERS_DIR).pathname).href)).default;
 const isValid = async (slug, data) => {
   try {
     await new Member({ slug, ...data }).validate();
@@ -19,11 +14,11 @@ const isValid = async (slug, data) => {
   }
 };
 
-test("there are members to check", () => assert.ok(slugs.length > 0));
+test("there are members to check", () => assert.ok(members.length > 0));
 
-for (const slug of slugs) {
+for (const { slug, data } of members) {
   test(`member "${slug}" is valid for the Member model`, async () => {
-    assert.equal(await isValid(slug, await load(slug)), true);
+    assert.equal(await isValid(slug, data), true);
   });
 }
 

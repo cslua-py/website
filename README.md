@@ -46,6 +46,7 @@ npm run dev
 | `npm run new-member -- <slug>` | Crea tu carpeta en `client/src/members/` (con `--custom`, también una página propia) |
 | `npm test` | Prueba que los integrantes sean válidos para el modelo de la base de datos (servidor) |
 | `npm run dev:server` | Levanta la API en local (necesita `MONGODB_URI`, ver `server/.env.example`) |
+| `npm run seed` | Copia los integrantes del repositorio a la base de datos (con `-- --dry-run` solo informa) |
 
 ## Estructura
 
