@@ -38,7 +38,7 @@ export default function DefaultProfile({ member }) {
               {member.role && <p className="member-role">{member.role}</p>}
               {member.semester && member.degree && (
                 <p className="member-meta">
-                  Alumno del {member.semester} semestre de {member.degree}
+                  Alumno/a del {member.semester} semestre de {member.degree}
                 </p>
               )}
             </div>

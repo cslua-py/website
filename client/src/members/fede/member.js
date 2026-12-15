@@ -18,7 +18,7 @@ export default {
   peripherals: {
     Teclado: "Keychron K3 Max",
     Mouse: "Keychron M6",
-    Auriculares: "JBL Tune 770NC",
+    Auriculares: "JBL Live Beam 3",
     "Adaptador de red": "AR9271",
   },
   links: {
