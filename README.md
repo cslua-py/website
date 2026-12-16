@@ -69,7 +69,7 @@ npm run dev
 │   │   └── styles.css       Estilos generales y tema claro/oscuro
 │   ├── .env                 Variable pública VITE_SITE_URL (sin secretos)
 │   └── vercel.json          Reglas para que las rutas funcionen al recargar
-├── server/                  La API (Express + Mongoose); todavía no está desplegada
+├── server/                  La API (Express + Mongoose), desplegada en Render
 ├── docs/                    Documentación técnica (arquitectura y camino hacia MERN)
 └── CONTRIBUTING.md          Guía para integrantes (agregar tu tarjeta, editar tu perfil)
 ```
@@ -99,6 +99,8 @@ El sitio (`client/`) se publica en **Vercel**, con *Root Directory* `client`: ca
 - `client/vercel.json` redirige todas las rutas a `index.html` para que `/team` o `/join` funcionen al recargar.
 - La variable `VITE_SITE_URL` (en Vercel: Settings, Environment Variables) debe tener la dirección pública del sitio, **sin barra final**. Se usa para la imagen de vista previa al compartir enlaces. Si cambia el dominio, actualizala y volvé a desplegar: se aplica al compilar.
 
+La API (`server/`) se publica en **Render**, en el plan gratis, en `https://cslua-api.onrender.com`. Todavía no la usa el sitio. Los ajustes y cómo operarla están en [docs/architecture.md](docs/architecture.md#despliegue-del-servidor).
+
 ## Convenciones
 
 - **El código, los nombres de archivo y las rutas (URL) van en inglés.** Los textos que ve el visitante, en español.
@@ -115,12 +117,11 @@ El código se publica bajo la **GNU Affero General Public License v3.0 o posteri
 
 La licencia cubre el código. **No cubre** estos materiales, que pertenecen a sus autores:
 
-- El **logo del club** (el tucán).
 - El **reglamento** (PDF): es un documento institucional de la Universidad Americana.
 - Las **fotos** de los integrantes.
 
 ## Créditos
 
 - **Sitio web:** [Fede Barrios](https://fedebarriosd.com).
-- **Logo:** Adrián Cardozo, que lo creó y dio su permiso expreso para que el club lo use. No tiene una licencia formal, así que no lo reutilices fuera del club sin consultarle. El agradecimiento también figura en `/about`.
+- **Logo:** por ahora es una marca provisoria: el nombre «CSLUA» en letras serif (Noto Serif, licencia SIL OFL) con sombra, sobre un cuadrado ámbar. El favicon lleva solo «CSL». Es de hechura propia para este sitio y queda bajo la misma licencia que el código. El logo definitivo del club todavía no está elegido.
 - **Reglamento:** Resolución CSU N° 032/2026, Universidad Americana.

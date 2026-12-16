@@ -57,10 +57,10 @@ export default function About() {
           </ul>
           <h2 className="h-sub">Nuestro logo</h2>
           <div className="panel credit">
-            <img src={logo} alt="Logo del CSLUA: un tucán" width="96" height="96" />
+            <img src={logo} alt="Logo provisorio del CSLUA: el nombre del club en letras serif" width="96" height="96" />
             <p>
-              El tucán que nos representa fue creado por <strong>Adrián Cardozo</strong>, que nos dio
-              su permiso expreso para usarlo como imagen del club. ¡Gracias!
+              Por ahora usamos una marca provisoria: el nombre del club en letras serif. Estamos
+              preparando el logo definitivo.
             </p>
           </div>
         </div>

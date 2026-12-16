@@ -8,7 +8,7 @@ El repositorio es un monorepo con *npm workspaces*: `client/` (el sitio) y `serv
 
 **Sitio (`client/`).** React 19 + Vite + React Router. `vite build` genera archivos estáticos y Vercel los publica (con *Root Directory* `client`); `client/vercel.json` redirige todas las rutas a `index.html`.
 
-**Servidor (`server/`).** Express + Mongoose: `GET /api/health` y el modelo `Member`. Todavía no lo consume el sitio ni está desplegado (ver *Hacia MERN*).
+**Servidor (`server/`).** Express + Mongoose: `GET /api/health` y el modelo `Member`. Todavía no lo consume el sitio. Está desplegado en Render (ver *Despliegue del servidor*).
 
 ```
 client/src/
@@ -76,6 +76,28 @@ Decisiones tomadas:
 - **Dónde corre el backend.** Como un servidor Node normal (Express), no como funciones de Vercel: Express y Mongoose están pensados para un proceso siempre activo con su pool de conexiones. El frontend sigue en Vercel. Al desplegar, `client/vercel.json` debe dejar fuera `/api/*` de la redirección a `index.html`. Mientras todo sea gratuito, el servidor puede ir en el plan gratis de cualquier hosting Node.
 - **Cambiar de proveedor debe ser cambiar una variable.** El servidor toma todo de variables de entorno (`MONGODB_URI`, `PORT`) y no usa funciones propias de ningún proveedor (nada de Atlas Search, Vercel KV o Blob).
 - **Dónde van los secretos.** El repositorio es público y `client/.env` está versionado porque solo tiene `VITE_SITE_URL`, que es pública. Las claves de la base o de sesiones nunca van ahí: se guardan en `server/.env.local` (ignorado por git; el modelo está en `server/.env.example`) y en las variables de entorno del hosting.
+
+### Despliegue del servidor
+
+El servidor corre en **Render**, como *Web Service* del plan gratis, en `https://cslua-api.onrender.com`. La cuenta es del correo del club. Render se conecta al repositorio a través de la cuenta de GitHub de un administrador de `cslua-py` (una organización de GitHub no tiene login propio) con la app de Render instalada solo en `website`: si esa persona deja de ser administradora, otra tiene que reconectar el servicio.
+
+| Ajuste en Render | Valor |
+|---|---|
+| Repositorio y rama | `cslua-py/website`, `main` |
+| Región | Virginia (US East) |
+| Root Directory | vacío: el modelo importa `client/src/data/memberSchema.js`, que está fuera de `server/` |
+| Build Command | `npm ci -w server` |
+| Start Command | `npm start -w server` |
+| Instance Type | Free |
+| Health Check Path | `/api/health` |
+| Variables de entorno | `MONGODB_URI` (contraseña codificada, ver abajo) y `NODE_VERSION=22`, la misma versión que usa el CI. `PORT` la define Render |
+| Auto-Deploy | *After CI Checks Pass*, con filtros: `server/**`, `client/src/data/memberSchema.js`, `package.json` y `package-lock.json`. Un cambio que solo toca `client/` no redespliega el servidor |
+
+- **Plan gratis.** Después de 15 minutos sin pedidos el servicio se duerme y el siguiente pedido tarda en despertarlo (alrededor de un minuto según Render). Mientras nada use la API no importa; hay que resolverlo antes de que el sitio dependa de ella.
+- **Atlas.** Los hosts gratis no tienen IP fija, así que *Network Access* de Atlas permite `0.0.0.0/0`. La protección es la contraseña de `cslua-app`, que debe ser larga y aleatoria, y ese usuario solo tiene `readWrite` sobre la base `cslua`.
+- **Rotar la contraseña.** En Atlas: *Database Access*, usuario `cslua-app`, *Edit Password*. Después actualizá `MONGODB_URI` en `server/.env.local` y en Render (*Environment*). En la URI la contraseña va **codificada** (por ejemplo, `@` se escribe `%40`): usá la cadena de *Connect* de Atlas o `encodeURIComponent`. La variable lleva solo la URI, sin `MONGODB_URI=` ni comillas.
+- **Redesplegar a mano.** En Render: *Manual Deploy*, *Deploy latest commit*. Sirve también después de cambiar una variable de entorno.
+- **Comprobar que anda.** `GET /api/health` responde `{"ok":true,"db":"connected"}`, o 503 si no hay conexión con la base.
 
 Decisión que queda para su momento:
 

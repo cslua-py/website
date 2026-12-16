@@ -1,31 +1,14 @@
-// The club logo as text, for the text-mode site. It is generated from src/assets/logo.svg, not
-// drawn by hand: render the SVG to 480x480 px on white, crop it to the artwork, shrink it to
-// 32 columns (rows are halved because a terminal cell is about twice as tall as it is wide),
-// and give each cell the nearest of three colors: dark (#333) is "#", amber (#feb101) is "o"
-// and white is a space. If the logo changes, this has to be generated again by hand.
+// The club logo as text, for the text-mode site: the name CSLUA in block letters inside the
+// badge of src/assets/logo.svg. It is drawn by hand with the logo's colors in mind: dark (#333)
+// is "#" and amber (#feb101) is "o". If the logo changes, this has to be redrawn by hand.
 export default `
-           ooooo
-       ooooooooo       oo
-     ooooooooooo        oooo
-   ooooooooooooo       ###ooo
-  oooooooooooooo   ooo####ooo
- ###oooooooooooo    oooooooo
-######oooooooooo      oooo
-######oooooooooo
-                #####
-                #########
-                ###########
-                #############
-                ##############
-                ###############
-                ################
-                ################
-                ################
-                ################
-                 ###############
-                  ##############
-                   #############
-                    ############
-                       #########
-                          ######
+   ooooooooooooooooooooooooooo
+ ooooooooooooooooooooooooooooooo
+ooo####oo####o#ooooo#ooo#oo###ooo
+oo#ooooo#ooooo#ooooo#ooo#o#ooo#oo
+oo#oooooo###oo#ooooo#ooo#o#####oo
+oo#ooooooooo#o#ooooo#ooo#o#ooo#oo
+ooo####o####oo#####oo###oo#ooo#oo
+ ooooooooooooooooooooooooooooooo
+   ooooooooooooooooooooooooooo
 `.slice(1);

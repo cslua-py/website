@@ -230,7 +230,7 @@ h1 {
   max-width: 380px;
   justify-self: center;
 }
-/* The toucan is dark, so in dark mode it sits on a cream plate like in the favicon. */
+/* The logo sits on a plate (transparent in light mode, cream in dark mode) in case it is dark. */
 .brand img,
 .hero-logo,
 .credit img {
