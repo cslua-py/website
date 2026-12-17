@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
-import logo from "../assets/logo.svg";
+import logo from "../assets/logo.webp";
 import { NAV } from "../config.js";
 import ThemeToggle from "./ThemeToggle.jsx";
 

@@ -1,5 +1,5 @@
 import PageHead from "../components/PageHead.jsx";
-import logo from "../assets/logo.svg";
+import logo from "../assets/logo.webp";
 import usePageTitle from "../components/usePageTitle.js";
 
 const GENERAL_OBJECTIVE = [
@@ -57,10 +57,10 @@ export default function About() {
           </ul>
           <h2 className="h-sub">Nuestro logo</h2>
           <div className="panel credit">
-            <img src={logo} alt="Logo provisorio del CSLUA: el nombre del club en letras serif" width="96" height="96" />
+            <img src={logo} alt="Logo del CSLUA: un tucán" width="96" height="96" />
             <p>
-              Por ahora usamos una marca provisoria: el nombre del club en letras serif. Estamos
-              preparando el logo definitivo.
+              El tucán que nos representa fue diseñado a medida para el club por <strong>Fernando</strong>,
+              integrante del club. ¡Gracias!
             </p>
           </div>
         </div>

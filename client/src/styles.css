@@ -12,7 +12,6 @@
   --line: light-dark(#cbb98a, #4d4129);
   --edge: light-dark(#333333, #7a6a47);
   --footer-bg: light-dark(#333333, #0f0b06);
-  --logo-plate: light-dark(transparent, #f4ead2);
   --radius: 8px;
   --font:
     system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
@@ -230,12 +229,11 @@ h1 {
   max-width: 380px;
   justify-self: center;
 }
-/* The logo sits on a plate (transparent in light mode, cream in dark mode) in case it is dark. */
+/* The logo is an opaque square picture with its own background. */
 .brand img,
 .hero-logo,
 .credit img {
-  background: var(--logo-plate);
-  border-radius: 20%;
+  border-radius: 4%;
 }
 
 /* Page head */

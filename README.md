@@ -117,11 +117,12 @@ El código se publica bajo la **GNU Affero General Public License v3.0 o posteri
 
 La licencia cubre el código. **No cubre** estos materiales, que pertenecen a sus autores:
 
+- El **logo del club** (el tucán), diseño de Fernando.
 - El **reglamento** (PDF): es un documento institucional de la Universidad Americana.
 - Las **fotos** de los integrantes.
 
 ## Créditos
 
 - **Sitio web:** [Fede Barrios](https://fedebarriosd.com).
-- **Logo:** por ahora es una marca provisoria: el nombre «CSLUA» en letras serif (Noto Serif, licencia SIL OFL) con sombra, sobre un cuadrado ámbar. El favicon lleva solo «CSL». Es de hechura propia para este sitio y queda bajo la misma licencia que el código. El logo definitivo del club todavía no está elegido.
+- **Logo:** el tucán, diseñado a medida para el club por Fernando, integrante del club. Es un diseño propio del club y no está bajo la licencia del código: no lo reutilices fuera del club sin consultarlo. El agradecimiento también figura en `/about`.
 - **Reglamento:** Resolución CSU N° 032/2026, Universidad Americana.

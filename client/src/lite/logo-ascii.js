@@ -1,14 +1,24 @@
-// The club logo as text, for the text-mode site: the name CSLUA in block letters inside the
-// badge of src/assets/logo.svg. It is drawn by hand with the logo's colors in mind: dark (#333)
-// is "#" and amber (#feb101) is "o". If the logo changes, this has to be redrawn by hand.
+// The club logo as text, for the text-mode site. It is generated from src/assets/logo.webp, not
+// drawn by hand: crop the picture to the artwork, shrink it to 44 columns x 17 rows (a terminal
+// cell is about twice as tall as it is wide), and give each cell the nearest of four colors:
+// background and white belly are a space, the gray body and the outline are "#", the yellow beak
+// is "o" and the red branch is "=". If the logo changes, this has to be generated again by hand.
 export default `
-   ooooooooooooooooooooooooooo
- ooooooooooooooooooooooooooooooo
-ooo####oo####o#ooooo#ooo#oo###ooo
-oo#ooooo#ooooo#ooooo#ooo#o#ooo#oo
-oo#oooooo###oo#ooooo#ooo#o#####oo
-oo#ooooooooo#o#ooooo#ooo#o#ooo#oo
-ooo####o####oo#####oo###oo#ooo#oo
- ooooooooooooooooooooooooooooooo
-   ooooooooooooooooooooooooooo
+                  #########
+               oooo### #######
+             oooooooo  ## ######
+            #ooooooooooo  ########
+           ##ooooooooooo   ########
+           ##oooooooooo     #########
+           ##oooooooo        #########
+              ######        ###########
+           ===#########################
+  #=======  ===######################
+       ==========##################==
+                   ==========##========
+                         #######    =====
+                         ########    #====#
+                         #########   #=====
+                         ##########   =====#
+                          #########    ====#
 `.slice(1);

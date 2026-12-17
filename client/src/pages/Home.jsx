@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import logo from "../assets/logo.svg";
+import logo from "../assets/logo.webp";
 import usePageTitle from "../components/usePageTitle.js";
 
 const SHORTCUTS = [
@@ -31,7 +31,7 @@ export default function Home() {
               <Link className="btn btn-outline" to="/about">Conocé el club</Link>
             </div>
           </div>
-          <img className="hero-logo" src={logo} alt="Logo provisorio del CSLUA: el nombre del club en letras serif" />
+          <img className="hero-logo" src={logo} alt="Logo del CSLUA: un tucán" />
         </div>
       </section>
 
