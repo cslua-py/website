@@ -191,7 +191,7 @@ a {
 
 /* Hero */
 .hero {
-  padding: 72px 0;
+  padding: 64px 0;
   background: var(--paper-alt);
   border-bottom: 1px solid var(--line);
 }
@@ -262,7 +262,7 @@ h1 {
 
 /* Sections */
 .section {
-  padding: 72px 0;
+  padding: 64px 0;
 }
 .section.alt {
   background: var(--paper-alt);
@@ -564,7 +564,7 @@ img.avatar {
 .footer {
   background: var(--footer-bg);
   color: #f4ead2;
-  padding: 28px 0;
+  padding: 24px 0;
   font-size: 0.92rem;
 }
 .footer p {
