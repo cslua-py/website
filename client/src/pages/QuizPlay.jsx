@@ -30,12 +30,29 @@ function Play({ quiz }) {
   const done = index >= total;
   const question = quiz.questions[index];
 
-  function next(event) {
-    event.preventDefault();
-    if (picked === null) return;
-    setAnswers((list) => [...list, picked]);
+  // `choice` is passed in (not read from `picked`) so Enter on an option can pick and go on in one go.
+  function next(choice) {
+    if (choice === null) return;
+    setAnswers((list) => [...list, choice]);
     setPicked(null);
     focusTarget.current = index + 1 >= total ? "result" : "question";
+  }
+
+  // Enter picks the focused option and goes on. j and k move like the down and up arrows (picking
+  // as they go, as the arrows do on radios), wrapping around at both ends.
+  function onOptionKeyDown(event, i) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === "Enter") {
+      event.preventDefault();
+      next(i);
+    } else if (event.key === "j" || event.key === "k") {
+      event.preventDefault();
+      const radios = [...event.currentTarget.closest("fieldset").querySelectorAll("input[type=radio]")];
+      const step = event.key === "j" ? 1 : -1;
+      const target = radios[(i + step + radios.length) % radios.length];
+      target.focus();
+      target.click();
+    }
   }
 
   function restart() {
@@ -103,7 +120,12 @@ function Play({ quiz }) {
               <h2 className="h-panel quiz-question" id="quiz-question" tabIndex={-1} ref={questionRef}>
                 {question.question}
               </h2>
-              <form onSubmit={next}>
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  next(picked);
+                }}
+              >
                 <fieldset aria-labelledby="quiz-question">
                   <ul className="quiz-options">
                     {question.options.map((option, i) => (
@@ -114,6 +136,7 @@ function Play({ quiz }) {
                             name="option"
                             checked={picked === i}
                             onChange={() => setPicked(i)}
+                            onKeyDown={(event) => onOptionKeyDown(event, i)}
                           />
                           <span>{option.text}</span>
                         </label>
@@ -121,6 +144,7 @@ function Play({ quiz }) {
                     ))}
                   </ul>
                 </fieldset>
+                <p className="muted">Elegí con las flechas (o j y k) y confirmá con Enter.</p>
                 <button className="btn" type="submit" disabled={picked === null}>
                   {index + 1 >= total ? "Ver mi resultado" : "Siguiente"}
                 </button>

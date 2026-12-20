@@ -47,12 +47,30 @@ export default function Trivia() {
   const done = index >= total;
   const question = round[index];
 
-  function check(event) {
-    event.preventDefault();
-    if (picked === null || checked) return;
+  // `choice` is passed in (not read from `picked`) so Enter on an option can pick and check in one go.
+  function check(choice) {
+    if (choice === null || checked) return;
+    setPicked(choice);
     setChecked(true);
-    if (picked === question.answer) setScore((s) => s + 1);
+    if (choice === question.answer) setScore((s) => s + 1);
     focusTarget.current = "next";
+  }
+
+  // Enter picks the focused option and checks it. j and k move like the down and up arrows (picking
+  // as they go, as the arrows do on radios), wrapping around at both ends.
+  function onOptionKeyDown(event, i) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === "Enter") {
+      event.preventDefault();
+      check(i);
+    } else if (event.key === "j" || event.key === "k") {
+      event.preventDefault();
+      const radios = [...event.currentTarget.closest("fieldset").querySelectorAll("input[type=radio]")];
+      const step = event.key === "j" ? 1 : -1;
+      const target = radios[(i + step + radios.length) % radios.length];
+      target.focus();
+      target.click();
+    }
   }
 
   function next() {
@@ -101,7 +119,12 @@ export default function Trivia() {
               <h2 className="h-panel quiz-question" id="quiz-question" tabIndex={-1} ref={questionRef}>
                 {question.question}
               </h2>
-              <form onSubmit={check}>
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  check(picked);
+                }}
+              >
                 <fieldset aria-labelledby="quiz-question" disabled={checked}>
                   <ul className="quiz-options">
                     {question.options.map((option, i) => {
@@ -114,6 +137,7 @@ export default function Trivia() {
                               name="option"
                               checked={picked === i}
                               onChange={() => setPicked(i)}
+                              onKeyDown={(event) => onOptionKeyDown(event, i)}
                             />
                             <span>
                               {option}
@@ -126,6 +150,7 @@ export default function Trivia() {
                     })}
                   </ul>
                 </fieldset>
+                {!checked && <p className="muted">Elegí con las flechas (o j y k) y confirmá con Enter.</p>}
                 {!checked && (
                   <button className="btn" type="submit" disabled={picked === null}>Responder</button>
                 )}
