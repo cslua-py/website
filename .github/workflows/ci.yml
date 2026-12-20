@@ -17,5 +17,6 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run check:members
+      - run: npm run check:trivia
       - run: npm test
       - run: npm run build

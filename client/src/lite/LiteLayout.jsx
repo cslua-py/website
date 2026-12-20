@@ -5,6 +5,8 @@ import { LICENSE, NAV, SOURCE_URL } from "../config.js";
 // The whole frame of the text-mode site: a name, the menu, the page and a short footer. No
 // scripts, no styles, no images. Links go through <Link> so they stay under /lite.
 export default function LiteLayout({ children }) {
+  const menu = NAV.filter((item) => item.lite !== false);
+
   return (
     <>
       <header>
@@ -12,7 +14,7 @@ export default function LiteLayout({ children }) {
           <Link to="/">CSLUA</Link> · Club de Software Libre
         </p>
         <nav aria-label="Principal">
-          {NAV.map((item, i) => (
+          {menu.map((item, i) => (
             <Fragment key={item.to}>
               {i > 0 && " · "}
               <Link to={item.to}>{item.label}</Link>

@@ -8,9 +8,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/prerender.js",
-    "prebuild": "npm run check:members",
+    "prebuild": "npm run check:members && npm run check:trivia",
     "preview": "vite preview",
     "check:members": "node scripts/check-members.js",
+    "check:trivia": "node scripts/check-trivia.js",
     "new-member": "node scripts/new-member.js"
   },
   "dependencies": {

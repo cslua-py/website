@@ -15,9 +15,12 @@ import LOGO from "./logo-ascii.js";
 
 const BASENAME = "/lite";
 
+// App-only pages (`lite: false` in routes.js) have no text-mode version.
+const LITE_PAGES = PAGES.filter((page) => page.lite !== false);
+
 // Every page, and one per member found in src/members/ (nothing is listed by hand).
 export const ROUTES = [
-  ...PAGES.map(({ path }) => `/${path}`),
+  ...LITE_PAGES.map(({ path }) => `/${path}`),
   ...TEAM.map((member) => `/team/${member.slug}`),
 ];
 
@@ -35,7 +38,7 @@ function LiteApp({ url, Profile }) {
     <StaticRouter location={BASENAME + (url === "/" ? "/" : url)} basename={BASENAME}>
       <LiteLayout>
         <Routes>
-          {PAGES.map(({ path, Component }) =>
+          {LITE_PAGES.map(({ path, Component }) =>
             path ? (
               <Route key={path} path={path} element={<Component />} />
             ) : (

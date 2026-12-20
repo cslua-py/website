@@ -14,6 +14,7 @@ Esta guía te lleva paso a paso. Si es tu primer pull request, es un buen lugar 
 - [Reglas de convivencia](#reglas-de-convivencia)
 - [Subir tus cambios (pull request)](#subir-tus-cambios-pull-request)
 - [Problemas frecuentes](#problemas-frecuentes)
+- [Agregar una pregunta a la trivia](#agregar-una-pregunta-a-la-trivia)
 - [Cambios que no son de tu perfil](#cambios-que-no-son-de-tu-perfil)
 
 ## Qué vas a modificar
@@ -151,7 +152,7 @@ Reglas para tu página:
 
 ## Reglas de convivencia
 
-- **Editá solo tu carpeta.** Un pull request que modifique la carpeta de otra persona o archivos del sitio (fuera de lo que cubre la sección [Cambios que no son de tu perfil](#cambios-que-no-son-de-tu-perfil)) no se va a integrar. Cada uno cuida lo suyo.
+- **Editá solo tu carpeta.** Un pull request que modifique la carpeta de otra persona o archivos del sitio (fuera de lo que cubren las secciones [Agregar una pregunta a la trivia](#agregar-una-pregunta-a-la-trivia) y [Cambios que no son de tu perfil](#cambios-que-no-son-de-tu-perfil)) no se va a integrar. Cada uno cuida lo suyo.
 - **No cambies tu `group` ni tu `role`.** Los coordinadores los define la comisión directiva.
 - **Respetá al resto.** Lo que publicás queda a la vista de toda la universidad.
 
@@ -203,6 +204,32 @@ Solo los administradores de la organización pueden saltarse estas reglas, y aun
 **El pull request dice que hay conflictos.** Como cada quien edita su propia carpeta, es raro. Si pasa, avisá en el PR y lo vemos juntos.
 
 **El CI falla en `build` pero en mi máquina anda.** Corré `npm run build` localmente y revisá el mensaje; el CI ejecuta lo mismo.
+
+## Agregar una pregunta a la trivia
+
+La trivia de [/explore/trivia](https://cslua-website.vercel.app/explore/trivia) sale de archivos de datos, así que cualquiera puede sumar preguntas sin tocar código. Cada categoría es un archivo de [`client/src/explore/trivia/questions/`](client/src/explore/trivia/questions/) (`history.js`, `distros.js`, `people.js`, `concepts.js`); el sitio los detecta solos. Para crear una categoría nueva, creá otro archivo en esa carpeta con la misma forma.
+
+Una pregunta se ve así:
+
+```js
+{
+  id: "gnu-inicio",                       // único en toda la trivia: minúsculas y guiones
+  question: "¿Quién anunció en 1983 el proyecto GNU?",
+  options: ["Linus Torvalds", "Richard Stallman", "Ian Murdock", "Eric Raymond"],  // de 2 a 4
+  answer: 1,                              // posición de la correcta, contando desde 0
+  explanation: "Richard Stallman publicó el anuncio el 27 de septiembre de 1983.",
+  source: "https://www.gnu.org/gnu/initial-announcement.html",
+}
+```
+
+Reglas:
+
+- **Todo dato lleva fuente** (`source`, con `https://`), y la fuente tiene que decir lo que afirma la pregunta. Preferí fuentes primarias (el sitio del proyecto, la FSF, la OSI) a las secundarias.
+- Las respuestas son **objetivas y verificables**. Evitá rankings, opiniones y datos que cambian seguido (cargos, versiones actuales).
+- Español con voseo, como el resto del sitio. Sin imágenes: ni de personas ni de ningún tipo.
+- El orden de las opciones se mezcla en pantalla, así que `answer` solo apunta a la correcta dentro de tu lista.
+
+Antes del pull request corré `npm run check:trivia`: te dice en español qué pregunta tiene qué problema.
 
 ## Cambios que no son de tu perfil
 

@@ -26,9 +26,11 @@ export const AUTHOR = {
 
 export const BYLAWS_URL = `${import.meta.env.BASE_URL}docs/cslua-bylaws.pdf`;
 
+// `lite: false` keeps an entry out of the text-mode site (/lite), which has no such page.
 export const NAV = [
   { to: "/about", label: "Quiénes somos" },
   { to: "/team", label: "Equipo" },
+  { to: "/explore", label: "Explorá", lite: false },
   { to: "/join", label: "Afiliarse" },
   { to: "/bylaws", label: "Reglamento" },
   { to: "/contact", label: "Contacto" },
