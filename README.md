@@ -21,6 +21,7 @@ Es software libre, bajo la licencia [AGPL-3.0-or-later](LICENSE).
 | `/contact` | Contacto |
 | `/explore` | Juegos y desafíos para aprender sobre software libre (no guardan nada de lo que hacés) |
 | `/explore/trivia` | Trivia de software libre: diez preguntas al azar, con explicación y fuente |
+| `/explore/quiz` | «¿Cuál X es para vos?»: quizzes para descubrir qué distro (y más adelante qué editor o lenguaje) va con vos; no guardan nada |
 | `/lite` | Versión de solo texto de todas las páginas y perfiles, para navegadores de terminal (lynx, elinks), curl y quienes navegan sin JavaScript |
 
 ## Stack
@@ -46,6 +47,7 @@ npm run dev
 | `npm run lint` | Revisa el código (sitio y servidor) con ESLint |
 | `npm run check:members` | Valida los datos de todos los integrantes (corre también en el CI y antes del build) |
 | `npm run check:trivia` | Valida las preguntas de la trivia (corre también en el CI y antes del build) |
+| `npm run check:quiz` | Valida los quizzes de `/explore/quiz` (corre también en el CI y antes del build) |
 | `npm run new-member -- <slug>` | Crea tu carpeta en `client/src/members/` (con `--custom`, también una página propia) |
 | `npm test` | Prueba que los integrantes sean válidos para el modelo de la base de datos (servidor) |
 | `npm run dev:server` | Levanta la API en local (necesita `MONGODB_URI`, ver `server/.env.example`) |
@@ -66,7 +68,7 @@ npm run dev
 │   │   ├── assets/          Logo del club
 │   │   ├── components/      Menú, pie, tarjetas del equipo, etc.
 │   │   ├── data/            Carga y esquema de los integrantes
-│   │   ├── explore/         Lo que vive en /explore: registro de secciones y preguntas de la trivia
+│   │   ├── explore/         Lo que vive en /explore: registro de secciones, trivia y quizzes
 │   │   ├── members/<slug>/  Todo lo de cada integrante: datos, foto y perfil propio
 │   │   ├── pages/           Una página por ruta
 │   │   ├── config.js        Correo, enlaces externos y menú

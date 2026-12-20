@@ -18,5 +18,8 @@ export const PAGES = [
   { path: "bylaws", Component: Bylaws },
   { path: "contact", Component: Contact },
   { path: "explore", Component: Explore, lite: false },
-  ...SECTIONS.map(({ slug, Component }) => ({ path: `explore/${slug}`, Component, lite: false })),
+  ...SECTIONS.flatMap(({ slug, Component, routes = [] }) => [
+    { path: `explore/${slug}`, Component, lite: false },
+    ...routes.map((route) => ({ path: `explore/${route.path}`, Component: route.Component, lite: false })),
+  ]),
 ];

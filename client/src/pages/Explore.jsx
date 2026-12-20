@@ -9,8 +9,7 @@ export default function Explore() {
   return (
     <>
       <PageHead title="Explorá">
-        Juegos y desafíos para aprender sobre software libre sin que parezca tarea. No guardamos nada
-        de lo que hacés acá.
+        Juegos y preguntas para aprender sobre software libre sin que parezca tarea.
       </PageHead>
       <section className="section">
         <div className="wrap">

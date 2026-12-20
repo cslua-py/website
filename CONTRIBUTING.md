@@ -15,6 +15,7 @@ Esta guía te lleva paso a paso. Si es tu primer pull request, es un buen lugar 
 - [Subir tus cambios (pull request)](#subir-tus-cambios-pull-request)
 - [Problemas frecuentes](#problemas-frecuentes)
 - [Agregar una pregunta a la trivia](#agregar-una-pregunta-a-la-trivia)
+- [Agregar un quiz](#agregar-un-quiz)
 - [Cambios que no son de tu perfil](#cambios-que-no-son-de-tu-perfil)
 
 ## Qué vas a modificar
@@ -152,7 +153,7 @@ Reglas para tu página:
 
 ## Reglas de convivencia
 
-- **Editá solo tu carpeta.** Un pull request que modifique la carpeta de otra persona o archivos del sitio (fuera de lo que cubren las secciones [Agregar una pregunta a la trivia](#agregar-una-pregunta-a-la-trivia) y [Cambios que no son de tu perfil](#cambios-que-no-son-de-tu-perfil)) no se va a integrar. Cada uno cuida lo suyo.
+- **Editá solo tu carpeta.** Un pull request que modifique la carpeta de otra persona o archivos del sitio (fuera de lo que cubren las secciones [Agregar una pregunta a la trivia](#agregar-una-pregunta-a-la-trivia), [Agregar un quiz](#agregar-un-quiz) y [Cambios que no son de tu perfil](#cambios-que-no-son-de-tu-perfil)) no se va a integrar. Cada uno cuida lo suyo.
 - **No cambies tu `group` ni tu `role`.** Los coordinadores los define la comisión directiva.
 - **Respetá al resto.** Lo que publicás queda a la vista de toda la universidad.
 
@@ -230,6 +231,34 @@ Reglas:
 - El orden de las opciones se mezcla en pantalla, así que `answer` solo apunta a la correcta dentro de tu lista.
 
 Antes del pull request corré `npm run check:trivia`: te dice en español qué pregunta tiene qué problema.
+
+## Agregar un quiz
+
+Los quizzes de [/explore/quiz](https://cslua-website.vercel.app/explore/quiz) («¿Cuál X es para vos?») también son archivos de datos: cada uno es un archivo de [`client/src/explore/quiz/quizzes/`](client/src/explore/quiz/quizzes/) y el sitio los detecta solos. **El nombre del archivo es la dirección del quiz**: `editor.js` aparece en `/explore/quiz/editor`. El modelo a copiar es [`distro.js`](client/src/explore/quiz/quizzes/distro.js).
+
+Cada quiz tiene un `title`, una `intro`, una lista de `results` (los posibles resultados) y una de `questions`. En cada opción de una pregunta, `points` dice a qué resultados suma puntos y cuántos (de 1 a 5); gana el resultado que más suma, y si hay empate, el que figura primero en `results`.
+
+```js
+{
+  id: "terminal",
+  question: "¿Cómo te llevás con la terminal?",
+  options: [
+    { text: "Prefiero el mouse y las ventanas", points: { "linux-mint": 3, ubuntu: 2 } },
+    { text: "Es mi casa", points: { arch: 2, gentoo: 2 } },
+  ],
+}
+```
+
+Cada resultado lleva `id`, `name`, `url` (el sitio oficial, con `https://`), `description`, entre 2 y 4 frases en `pros` y **una sola** frase en `con`.
+
+Reglas:
+
+- El `con` es un hecho concreto y comprobable, dicho sin hostilidad. Sirve de señal de pare para quien le importe ese punto, así que tiene que ser real, y nunca una opinión sobre las personas detrás del proyecto.
+- **Sin logos ni imágenes de marcas**, y tampoco de personas: solo texto y el enlace al sitio oficial.
+- Español con voseo, en tono de juego.
+- Cada resultado tiene que poder ganar: `npm run check:quiz` lo comprueba y avisa en español qué resultado no puede ganar nunca.
+
+Antes del pull request corré `npm run check:quiz`.
 
 ## Cambios que no son de tu perfil
 

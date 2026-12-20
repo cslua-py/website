@@ -691,6 +691,31 @@ fieldset:disabled .quiz-option {
   margin: 0 0 10px;
 }
 
+/* Explore: quiz result */
+.quiz-result h3 {
+  margin: 22px 0 8px;
+}
+.quiz-result ul,
+.quiz-near {
+  margin: 0 0 4px;
+  padding-left: 1.2em;
+}
+.quiz-result li {
+  margin-bottom: 4px;
+}
+/* The one thing against: set apart so it reads as a warning, not as one more bullet. */
+.quiz-con {
+  margin: 22px 0;
+  padding: 2px 0 2px 14px;
+  border-left: 5px solid var(--amber-deep);
+}
+.quiz-con h3 {
+  margin-top: 0;
+}
+.quiz-con p {
+  margin: 0;
+}
+
 @media (max-width: 860px) {
   .hero-grid,
   .two {
