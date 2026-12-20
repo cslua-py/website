@@ -7,7 +7,7 @@
 //
 // This is the only module that knows where members come from. If they ever move to an
 // API (Express + MongoDB), replace the loading below and keep the exports.
-import { GROUPS, memberSlugFromPath, normalizeMember, validateMember } from "./memberSchema.js";
+import { GROUPS, compareMembers, memberSlugFromPath, normalizeMember, validateMember } from "./memberSchema.js";
 
 export { GROUPS };
 
@@ -25,13 +25,6 @@ const photos = Object.fromEntries(
   Object.entries(photoFiles).map(([path, url]) => [memberSlugFromPath(path), url]),
 );
 
-// Coordinators go in the order of Art. 8 of the bylaws (set with `order`); everyone else
-// is sorted by name. Groups keep the order of GROUPS.
-const byGroupOrderName = (a, b) =>
-  GROUPS.findIndex((g) => g.id === a.group) - GROUPS.findIndex((g) => g.id === b.group) ||
-  (a.order ?? Infinity) - (b.order ?? Infinity) ||
-  a.name.localeCompare(b.name, "es");
-
 export const TEAM = Object.entries(dataFiles)
   .map(([path, data]) => {
     const slug = memberSlugFromPath(path);
@@ -41,6 +34,6 @@ export const TEAM = Object.entries(dataFiles)
     }
     return normalizeMember(slug, data, photos[slug]);
   })
-  .sort(byGroupOrderName);
+  .sort(compareMembers);
 
 export const getMember = (slug) => TEAM.find((member) => member.slug === slug);
