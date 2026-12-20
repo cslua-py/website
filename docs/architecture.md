@@ -67,7 +67,7 @@ Camino sugerido, en este orden:
 
 1. **Backend** (hecho). `server/` con Express y Mongoose, y un modelo `Member` que reutiliza las reglas de `memberSchema.js`. El repositorio pasó a *npm workspaces* (`client/` y `server/`) en el mismo PR.
 2. **Migración de contenido** (hecho). `npm run seed` lee `client/src/members/*/member.js`, valida todos con el modelo `Member` y los guarda en la colección, así los datos actuales pasan a la base sin reescribirse. Se puede correr las veces que haga falta: pisa cada integrante por su `slug` y nunca borra. Con `npm run seed -- --dry-run` solo informa qué haría. Las fotos todavía no se copian. **Hasta que haya cuentas (paso 4), el repositorio es la fuente de verdad** y la base es una copia; desde ese paso el seed no debe volver a correrse sobre la base, porque pisaría lo que cada persona edite.
-3. **API.** `GET /api/team` y `GET /api/team/:slug`. El frontend reemplaza la carga de `team.js` por esas llamadas (por ejemplo con los *loaders* de React Router).
+3. **API.** `GET /api/team` y `GET /api/team/:slug`. El servidor ya las responde (hecho, ver "API" más abajo); falta que el frontend reemplace la carga de `team.js` por esas llamadas (por ejemplo con los *loaders* de React Router).
 4. **Cuentas.** Registro e inicio de sesión, con un usuario asociado a un integrante. Cada persona edita sus datos desde un formulario (con foto subida a un almacenamiento de archivos) y el flujo de pull request deja de ser necesario para eso.
 5. **Perfiles propios.** Son **código** (componentes de React), no datos, así que seguirán entrando por pull request en `client/src/members/<slug>/Profile.jsx`, enlazados por `slug` con el documento de la base. Una vez que haya cuentas, se podría revisar si limitarlos o moverlos a otro esquema.
 
@@ -76,6 +76,21 @@ Decisiones tomadas:
 - **Dónde corre el backend.** Como un servidor Node normal (Express), no como funciones de Vercel: Express y Mongoose están pensados para un proceso siempre activo con su pool de conexiones. El frontend sigue en Vercel. Al desplegar, `client/vercel.json` debe dejar fuera `/api/*` de la redirección a `index.html`. Mientras todo sea gratuito, el servidor puede ir en el plan gratis de cualquier hosting Node.
 - **Cambiar de proveedor debe ser cambiar una variable.** El servidor toma todo de variables de entorno (`MONGODB_URI`, `PORT`) y no usa funciones propias de ningún proveedor (nada de Atlas Search, Vercel KV o Blob).
 - **Dónde van los secretos.** El repositorio es público y `client/.env` está versionado porque solo tiene `VITE_SITE_URL`, que es pública. Las claves de la base o de sesiones nunca van ahí: se guardan en `server/.env.local` (ignorado por git; el modelo está en `server/.env.example`) y en las variables de entorno del hosting.
+
+### API
+
+El servidor responde, solo lectura y siempre en JSON:
+
+| Pedido | Respuesta |
+|---|---|
+| `GET /api/health` | `{"ok":true,"db":"connected"}`, o 503 si no hay conexión con la base |
+| `GET /api/team` | 200, una lista con todos los integrantes, en el orden de `/team` (coordinadores según el art. 8, después por nombre) |
+| `GET /api/team/:slug` | 200, un integrante; 404 `{"error":"not_found"}` si no existe o si el `slug` no es válido |
+
+- **Forma de un integrante.** Es la de `normalizeMember` en `client/src/data/memberSchema.js`, la misma que usa el sitio: los campos opcionales que faltan vienen en `null`. No se muestra nada propio de MongoDB (`_id`, `__v`, fechas). `photo` es siempre `null` hasta que las fotos pasen a la base: mientras tanto el sitio las sigue tomando del repositorio por `slug`.
+- **Errores.** Cualquier ruta `/api/...` desconocida da 404 `{"error":"not_found"}`. Si la base no responde, 503 `{"error":"unavailable"}`. Cualquier otra falla da 500 `{"error":"server_error"}`, sin detalles (quedan en el log del servidor).
+- **Tests sin base de datos.** `createApp` recibe de dónde leer los integrantes (`server/src/member-store.js` lee de MongoDB). `npm test` usa una copia en memoria hecha con los integrantes reales, así que el CI no necesita `MONGODB_URI`.
+- **Todavía no la usa el sitio.** Hasta que haya cuentas el repositorio es la fuente de verdad (ver paso 2) y la API devuelve lo mismo que el sitio ya tiene. Hay que resolver antes el servidor dormido (ver "Despliegue del servidor").
 
 ### Despliegue del servidor
 

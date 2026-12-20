@@ -124,6 +124,13 @@ export function validateMember(slug, data) {
   return errors;
 }
 
+// Order of the members on the site and in the API: groups in the order of GROUPS, then `order`
+// (coordinators follow Art. 8 of the bylaws), then by name. Takes normalized members.
+export const compareMembers = (a, b) =>
+  GROUPS.findIndex((g) => g.id === a.group) - GROUPS.findIndex((g) => g.id === b.group) ||
+  (a.order ?? Infinity) - (b.order ?? Infinity) ||
+  a.name.localeCompare(b.name, "es");
+
 // Fills in the optional fields so the rest of the site always sees the same shape.
 export function normalizeMember(slug, data, photo) {
   const member = { slug, photo: photo ?? null, order: data.order ?? null, role: data.role ?? null };

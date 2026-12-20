@@ -16,4 +16,5 @@ try {
   process.exit(1);
 }
 
+// With no argument, createApp reads the members from the database (member-store.js).
 createApp().listen(PORT, () => console.log(`API escuchando en http://localhost:${PORT}`));
