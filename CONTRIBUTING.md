@@ -149,7 +149,6 @@ Reglas para tu página:
 6. **Sin rastreadores ni anuncios**, ni scripts de terceros que carguen cosas de otros servidores. Es un sitio de software libre.
 7. **Contenido apropiado para un club universitario**, sin datos personales sensibles (dirección, teléfono, documentos) y solo con material propio o con permiso.
 8. Si usás librerías nuevas (`npm install …`), hablalo antes con la comisión técnica: se agrega al proyecto de todos. Con React y CSS se puede hacer mucho.
-9. **Tu página también se genera en `/lite`**, la versión de solo texto del sitio, sin estilos ni imágenes. No se garantiza cómo se vea ahí (tu página está pensada para verse, no para leerse en una terminal). Si tu componente no puede renderizarse sin navegador (por ejemplo, usa `window` o `document` al renderizar y no solo en un efecto), `/lite` muestra tu perfil estándar y el build avisa, pero no falla.
 
 ## Reglas de convivencia
 

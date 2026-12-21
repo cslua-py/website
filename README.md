@@ -22,7 +22,7 @@ Es software libre, bajo la licencia [AGPL-3.0-or-later](LICENSE).
 | `/explore` | Juegos y desafíos para aprender sobre software libre (no guardan nada de lo que hacés) |
 | `/explore/trivia` | Trivia de software libre: diez preguntas al azar, con explicación y fuente |
 | `/explore/quiz` | «¿Cuál X es para vos?»: quizzes para descubrir qué distro (y más adelante qué editor o lenguaje) va con vos; no guardan nada |
-| `/lite` | Versión de solo texto de todas las páginas y perfiles, para navegadores de terminal (lynx, elinks), curl y quienes navegan sin JavaScript |
+| `/lite` | Versión de solo texto de las páginas del sitio, con el equipo como una lista de nombres y roles, para navegadores de terminal (lynx, elinks), curl y quienes navegan sin JavaScript |
 
 ## Stack
 
